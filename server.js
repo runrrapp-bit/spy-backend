@@ -685,4 +685,19 @@ server.listen(PORT, HOST, () => {
       }
     }
   }
+
+  // Optional keep-alive ping on Render free tier (pings external /health every 14 min)
+  const externalUrl = (process.env.RENDER_EXTERNAL_URL || '').trim().replace(/\/+$/, '');
+  if (externalUrl && process.env.DISABLE_KEEPALIVE !== 'true') {
+    const intervalMs = 14 * 60 * 1000;
+    setInterval(async () => {
+      try {
+        const r = await fetch(`${externalUrl}/health`);
+        console.log(`[keep-alive] ${externalUrl}/health -> ${r.status}`);
+      } catch (err) {
+        console.log(`[keep-alive] ping failed: ${err.message}`);
+      }
+    }, intervalMs).unref();
+    console.log(`  Keep-Alive enabled: pinging ${externalUrl}/health every 14 min`);
+  }
 });
