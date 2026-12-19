@@ -1,0 +1,12 @@
+{
+  "name": "familycare-parent-backend",
+  "version": "1.0.0",
+  "description": "Simple file-based Node.js backend and web dashboard for transparent parental control.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FamilyCare Guard — Parent Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>FamilyCare Guard</h1>
+      <span class="badge">Transparent Parental Control</span>
+    </div>
+    <div id="userBar" class="user-bar hidden">
+      <span id="parentEmailLabel"></span>
+      <button id="btnLogout" class="btn btn-outline">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Auth Panel -->
+    <section id="authSection" class="card auth-card">
+      <h2>Parent Account Sign In</h2>
+      <p class="muted">
+        Data is strictly scoped to your authenticated parent account. Devices always display
+        a visible monitoring indicator and never operate in stealth mode.
+      </p>
+      <form id="authForm">
+        <label>
+          Parent Email
+          <input type="email" id="emailInput" required placeholder="parent@example.com" />
+        </label>
+        <label>
+          Password (min 6 characters)
+          <input type="password" id="passwordInput" required minlength="6" placeholder="••••••••" />
+        </label>
+        <div id="authError" class="error-text"></div>
+        <div class="btn-row">
+          <button type="submit" id="btnLogin" class="btn btn-primary">Sign In</button>
+          <button type="button" id="btnRegister" class="btn btn-outline">Create Account</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Dashboard Panel -->
+    <section id="dashboardSection" class="hidden">
+      <div class="card toolbar">
+        <div class="toolbar-group">
+          <label>
+            Linked Device
+            <select id="deviceSelect"></select>
+          </label>
+          <label>
+            Date
+            <select id="dateSelect"></select>
+          </label>
+        </div>
+        <div class="toolbar-actions">
+          <button id="btnRefresh" class="btn btn-outline">Refresh</button>
+          <button id="btnRequestPhoto" class="btn btn-primary">Request Transparent Status Photo</button>
+        </div>
+      </div>
+
+      <div id="statusNotice" class="notice hidden"></div>
+
+      <!-- Summary Cards -->
+      <div class="stats-grid">
+        <div class="card stat">
+          <div class="stat-label">Screen-On Time</div>
+          <div id="statScreenOn" class="stat-value">0 min</div>
+        </div>
+        <div class="card stat">
+          <div class="stat-label">Calls Logged</div>
+          <div id="statCalls" class="stat-value">0</div>
+        </div>
+        <div class="card stat">
+          <div class="stat-label">SMS Summaries</div>
+          <div id="statSms" class="stat-value">0</div>
+        </div>
+        <div class="card stat">
+          <div class="stat-label">Status Photos</div>
+          <div id="statPhotos" class="stat-value">0</div>
+        </div>
+      </div>
+
+      <!-- Keyword Alerts & Approved Contacts Config -->
+      <section class="card">
+        <h3>SMS Keyword Alerts &amp; Approved Contacts</h3>
+        <div class="config-grid">
+          <label>
+            Alert Keywords (comma-separated)
+            <input type="text" id="keywordsInput" placeholder="meet, address, password, secret" />
+          </label>
+          <label>
+            Approved Contacts (comma-separated phone numbers)
+            <input type="text" id="approvedInput" placeholder="+15551234567, +15559876543" />
+          </label>
+        </div>
+        <button id="btnSaveConfig" class="btn btn-outline" style="margin-top: 10px;">Save Device Rules</button>
+      </section>
+
+      <!-- App Usage & Activity -->
+      <section class="card">
+        <div class="section-header">
+          <h3>App Usage &amp; Activity Report</h3>
+          <a id="dlUsage" class="btn btn-sm btn-outline hidden" target="_blank">Download TXT</a>
+        </div>
+        <div id="usageContainer" class="muted">No usage report for this date.</div>
+      </section>
+
+      <!-- Call Log Summary -->
+      <section class="card">
+        <div class="section-header">
+          <h3>Call Log Summary (Metadata Only — No Audio)</h3>
+          <a id="dlCalls" class="btn btn-sm btn-outline hidden" target="_blank">Download CSV</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date / Time</th>
+                <th>Contact</th>
+                <th>Phone Number</th>
+                <th>Type</th>
+                <th>Duration (s)</th>
+              </tr>
+            </thead>
+            <tbody id="callsTableBody">
+              <tr><td colspan="5" class="muted">No call logs for this date.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SMS Summary -->
+      <section class="card">
+        <div class="section-header">
+          <h3>SMS / Messaging Summary</h3>
+          <a id="dlSms" class="btn btn-sm btn-outline hidden" target="_blank">Download CSV</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date / Time</th>
+                <th>Contact / Address</th>
+                <th>Direction</th>
+                <th>Approved</th>
+                <th>Keyword Alerts</th>
+                <th>Preview / Privacy Note</th>
+              </tr>
+            </thead>
+            <tbody id="smsTableBody">
+              <tr><td colspan="6" class="muted">No SMS summaries for this date.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Transparent Status Photos -->
+      <section class="card">
+        <h3>Transparent Status Photos</h3>
+        <p class="muted">Photos are taken only with a visible camera preview and device notification.</p>
+        <div id="photosGrid" class="photos-grid">
+          <div class="muted">No status photos for this date.</div>
+        </div>
+      </section>
+
+      <!-- Optional Location History -->
+      <section class="card">
+        <div class="section-header">
+          <h3>Optional Location History</h3>
+          <a id="dlLocations" class="btn btn-sm btn-outline hidden" target="_blank">Download CSV</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date / Time</th>
+                <th>Latitude</th>
+                <th>Longitude</th>
+                <th>Accuracy (m)</th>
+                <th>Provider</th>
+              </tr>
+            </thead>
+            <tbody id="locationsTableBody">
+              <tr><td colspan="5" class="muted">No location entries for this date.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

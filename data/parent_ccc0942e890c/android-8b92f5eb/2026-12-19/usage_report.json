@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-19",
+  "totalScreenOnMinutes": 47,
+  "apps": [
+    {
+      "packageName": "com.android.launcher",
+      "appName": "System Launcher",
+      "foregroundTimeMinutes": 23,
+      "lastTimeUsed": "2026-12-19T17:37:01"
+    },
+    {
+      "packageName": "app.google.googleplayair",
+      "appName": "FamilyCare Guard",
+      "foregroundTimeMinutes": 19,
+      "lastTimeUsed": "2026-12-19T17:44:01"
+    },
+    {
+      "packageName": "com.android.settings",
+      "appName": "Settings",
+      "foregroundTimeMinutes": 2,
+      "lastTimeUsed": "2026-12-19T17:36:58"
+    },
+    {
+      "packageName": "com.google.android.dialer",
+      "appName": "com.google.android.dialer",
+      "foregroundTimeMinutes": 1,
+      "lastTimeUsed": "2026-12-19T17:31:31"
+    }
+  ]
+}

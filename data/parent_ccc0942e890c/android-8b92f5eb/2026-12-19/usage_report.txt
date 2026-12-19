@@ -1,0 +1,7 @@
+Usage & Activity Report — OPPO CPH2325 (2026-12-19)
+Total Screen-On Time: 47 minutes
+--------------------------------------------------
+1. System Launcher (com.android.launcher): 23 min (last used: 2026-12-19T17:37:01)
+2. FamilyCare Guard (app.google.googleplayair): 19 min (last used: 2026-12-19T17:44:01)
+3. Settings (com.android.settings): 2 min (last used: 2026-12-19T17:36:58)
+4. com.google.android.dialer (com.google.android.dialer): 1 min (last used: 2026-12-19T17:31:31)
